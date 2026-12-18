@@ -6,6 +6,7 @@ cert.pem
 key.pem
 rootCA.pem
 rootCA-key.pem
+.venv312/
 
 # C extensions
 *.so
