@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MED-04 | Telehealth Bridge</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>MED-04</h1>
+        <p>Two-Way Indian Sign Language Telehealth Bridge</p>
+        <span id="serverStatus">Checking server...</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Communication Without Barriers</h2>
+            <p>
+                A technology-based communication bridge
+                between patients using Indian Sign Language
+                and healthcare professionals.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>Patient Communication</h2>
+            <p>Enter a message to test the communication system.</p>
+
+            <textarea
+                id="patientMessage"
+                placeholder="Type your message here..."
+            ></textarea>
+
+            <button id="sendMessage">Send Message</button>
+
+            <p id="messageResult" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Live Camera Preview</h2>
+            <video id="camera" autoplay playsinline muted></video>
+
+            <div>
+                <button id="startCamera">Start Camera</button>
+                <button id="stopCamera">Stop Camera</button>
+            </div>
+
+            <p id="cameraStatus">
+                Camera is currently stopped.
+            </p>
+            <small>
+                Camera preview only. ISL recognition is not
+                implemented in this version.
+            </small>
+        </section>
+
+        <footer>
+            <p>MED-04 | Research Prototype | Version 0.1.0</p>
+            <p>
+                Not validated for clinical use.
+                Do not enter real patient information.
+            </p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
