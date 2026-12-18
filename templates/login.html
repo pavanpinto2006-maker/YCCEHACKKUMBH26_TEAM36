@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MED04 | Sign In</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+    <div class="auth-left">
+
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <span>MED04</span>
+        </div>
+
+        <div class="welcome-content">
+            <h1>Healthcare<br>Connected.</h1>
+
+            <p>
+                A digital healthcare platform connecting
+                doctors and patients through accessible
+                communication and intelligent healthcare services.
+            </p>
+
+            <div class="feature">
+                <span>✓</span> Doctor and patient portals
+            </div>
+
+            <div class="feature">
+                <span>✓</span> Video consultation
+            </div>
+
+            <div class="feature">
+                <span>✓</span> Accessible communication
+            </div>
+        </div>
+
+        <p class="left-footer">
+            MED04 | Two-Way Indian Sign Language Telehealth Bridge
+        </p>
+
+    </div>
+
+
+    <div class="auth-right">
+
+        <div class="login-card">
+
+            <div class="mobile-brand">MED04</div>
+
+            <h2>Welcome back</h2>
+
+            <p class="subtitle">
+                Sign in to continue to your healthcare portal.
+            </p>
+
+            {% if error %}
+                <div class="alert error">{{ error }}</div>
+            {% endif %}
+
+            {% if success %}
+                <div class="alert success">{{ success }}</div>
+            {% endif %}
+
+            <form id="loginForm" method="POST"
+                  action="{{ url_for('login') }}">
+
+                <label for="role">Select your role</label>
+
+                <select id="role" name="role" required>
+                    <option value="">Choose your portal</option>
+                    <option value="doctor">Doctor</option>
+                    <option value="patient">Patient</option>
+                </select>
+
+                <label for="email">Email address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="button"
+                            class="toggle-password"
+                            id="togglePassword">
+                        Show
+                    </button>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#" onclick="showForgotMessage(event)">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div class="separator">
+                <span>NEW TO MED04?</span>
+            </div>
+
+            <a href="{{ url_for('register') }}"
+               class="secondary-btn">
+                Create an Account
+            </a>
+
+            <p class="terms">
+                By signing in, you agree to the MED04
+                platform's terms and privacy policy.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+</body>
+</html>

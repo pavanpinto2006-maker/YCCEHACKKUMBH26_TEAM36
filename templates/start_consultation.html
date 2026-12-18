@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MED04 | Quick Consultation</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Quick Video Consultation</h1>
+            <p>Select a patient to start a video call.</p>
+        </div>
+        <a class="primary-btn"
+           href="{{ url_for('doctor_dashboard') }}">Dashboard</a>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="content-card">
+
+            {% if error %}
+                <p style="color:red;">{{ error }}</p>
+            {% endif %}
+
+            {% if patients %}
+            <form method="POST">
+
+                <label for="patient_id">Select Patient</label>
+
+                <select name="patient_id" id="patient_id" required>
+                    <option value="">Choose a patient</option>
+
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        Patient ID: {{ patient.id }} -
+                        {{ patient.name }} ({{ patient.email }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <br><br>
+
+                <button type="submit" class="primary-btn">
+                    Start Video Consultation
+                </button>
+
+            </form>
+            {% else %}
+                <p>No registered patients available.</p>
+            {% endif %}
+
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

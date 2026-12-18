@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MED04 | Doctor Appointments</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+        .appointments-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        .appointments-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .appointments-table th,
+        .appointments-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .appointments-table th {
+            background: #123b63;
+            color: white;
+        }
+
+        .status-pending {
+            color: #a15c00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Appointment Requests</h1>
+            <p>Review appointments requested by your patients.</p>
+        </div>
+    </header>
+
+    <div class="appointments-container">
+
+        <a href="{{ url_for('doctor_dashboard') }}">
+            ← Back to Doctor Dashboard
+        </a>
+
+        <h2>Patient Appointments</h2>
+
+        {% if appointments %}
+
+        <table class="appointments-table">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Email</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.patient_name }}</td>
+                    <td>{{ appointment.patient_email }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.reason }}</td>
+                    <td class="status-pending">
+                        {{ appointment.status }}
+                    </td>
+                    <td>
+                        {% if appointment.status == 'Pending' %}
+
+                        <form method="POST"
+                            action="{{ url_for('update_appointment',
+                            appointment_id=appointment.id, action='approve') }}"
+                            style="display:inline">
+
+                            <button type="submit">Approve</button>
+                        </form>
+
+                        <form method="POST"
+                            action="{{ url_for('update_appointment',
+                            appointment_id=appointment.id, action='reject') }}"
+                            style="display:inline">
+
+                            <button type="submit">Reject</button>
+                        </form>
+
+                        {% else %}
+                            {{ appointment.status }}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No appointment requests have been received yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

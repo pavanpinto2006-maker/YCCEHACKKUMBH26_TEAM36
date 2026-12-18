@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MED04 | Patient Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">MED<span>04</span></h2>
+        <p class="sidebar-subtitle">Patient Portal</p>
+
+        <nav>
+            <a class="active" href="#overview">Dashboard</a>
+            <a href="#appointments">My Appointments</a>
+            <a href="#consultations">Video Consultation</a>
+            <a href="#records">Medical Records</a>
+            <a href="#medications">My Medications</a>
+            <a href="#profile">My Profile</a>
+            <a href="{{ url_for('patient_appointments') }}">
+                Appointment History
+            </a>
+            <a href="{{ url_for('my_medications') }}">
+                My Medications
+            </a>
+        </nav>
+
+        <a class="logout-link" href="{{ url_for('logout') }}">
+            Sign Out
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>Patient Dashboard</h1>
+                <p>Welcome to your MED04 healthcare portal.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">PT</div>
+                <span>{{ session.get('name', 'Patient') }}</span>
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <div class="welcome-card">
+
+                <div>
+                    <h2>
+                        Hello, {{ session.get('name', 'Patient') }}
+                    </h2>
+
+                    <p>
+                        Manage your healthcare, appointments,
+                        medications and consultations in one place.
+                    </p>
+
+                    <a class="primary-btn"
+                       href="{{ url_for('consultation') }}">
+                        Join Consultation
+                    </a>
+                </div>
+
+                <div class="welcome-icon">♥</div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Appointments</span>
+                    <h2>--</h2>
+                    <p>Your scheduled visits</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Consultations</span>
+                    <h2>--</h2>
+                    <p>Your consultation history</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Medications</span>
+                    <h2>--</h2>
+                    <p>Prescribed medicines</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Portal Status</span>
+                    <h2 class="status-text">Active</h2>
+                    <p>Patient account</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VIDEO CONSULTATION -->
+        <section id="consultations" class="dashboard-section">
+
+            <h2>Video Consultation</h2>
+
+            <div class="content-card">
+
+                <div>
+                    <h3>Accessible Healthcare Consultation</h3>
+
+                    <p>
+                        Connect with your doctor through secure video
+                        consultation. MED04 aims to support communication
+                        through Indian Sign Language features.
+                    </p>
+                </div>
+
+                <a class="primary-btn"
+                   href="{{ url_for('consultation') }}">
+                    Start Video Consultation
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2>Incoming Video Consultations</h2>
+
+            {% if incoming_consultations %}
+
+                {% for call in incoming_consultations %}
+
+                <div class="content-card" style="margin-bottom:15px;">
+
+                    <h3>Dr. {{ call.doctor_name }}</h3>
+
+                    <p>Room ID: {{ call.room_id }}</p>
+
+                    <p>Your doctor is waiting for you.</p>
+
+                    <a class="primary-btn"
+                    href="{{ url_for(
+                        'join_patient_consultation',
+                        consultation_id=call.id
+                    ) }}">
+                        Join Video Consultation
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="content-card">
+                    <p>No incoming consultations currently.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- APPOINTMENTS -->
+        <section id="appointments" class="dashboard-section">
+
+            <h2>My Appointments</h2>
+
+            <div class="content-card">
+
+                <h3>Appointment Information</h3>
+
+                <p>
+                    View your upcoming appointments and consultation
+                    schedules.
+                </p>
+
+                <p class="note">
+                    Your appointment details will appear here after
+                    appointment database integration.
+                </p>
+
+                <a class="primary-btn"
+                    href="{{ url_for('book_appointment') }}">
+                        Book New Appointment
+                    </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEDICAL RECORDS -->
+        <section id="records" class="dashboard-section">
+
+            <h2>Medical Records</h2>
+
+            <div class="content-card">
+
+                <h3>My Health Records</h3>
+
+                <p>
+                    Access your medical history, diagnosis,
+                    laboratory reports and previous consultation details.
+                </p>
+
+                <p class="note">
+                    Medical records will be displayed after database
+                    integration.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEDICATIONS -->
+        <section id="medications" class="dashboard-section">
+
+            <h2>My Medications</h2>
+
+            <div class="content-card">
+                <h3>Medication Information</h3>
+                <p>View your prescribed medicines and dosage instructions.</p>
+
+                <a class="primary-btn"
+                href="{{ url_for('my_medications') }}">
+                    View My Medications
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- PATIENT PROFILE -->
+        <section id="profile" class="dashboard-section">
+
+            <h2>Patient Profile</h2>
+
+            <div class="content-card profile-card">
+
+                <div class="profile-avatar">PT</div>
+
+                <div>
+                    <h3>{{ session.get('name', 'Patient') }}</h3>
+
+                    <p>
+                        Email:
+                        {{ session.get('email', 'Not available') }}
+                    </p>
+
+                    <p>Role: Patient</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 MED04 | Accessible Healthcare for Everyone
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

@@ -4,69 +4,333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MED-04 | Telehealth Bridge</title>
+
+    <title>MED04 | Healthcare Connected</title>
+
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+          href="{{ url_for('static', filename='css/home.css') }}">
 </head>
 
 <body>
-    <header>
-        <h1>MED-04</h1>
-        <p>Two-Way Indian Sign Language Telehealth Bridge</p>
-        <span id="serverStatus">Checking server...</span>
-    </header>
 
-    <main>
-        <section class="hero">
-            <h2>Communication Without Barriers</h2>
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        <span class="logo-icon">M</span>
+        MED04
+    </a>
+
+    <nav id="navigation">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#accessibility">Accessibility</a>
+        <a href="#contact">Contact</a>
+
+        <a href="{{ url_for('login') }}"
+           class="nav-login">Sign In</a>
+
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation">
+        ☰
+    </button>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            DIGITAL HEALTHCARE COMMUNICATION PLATFORM
+        </span>
+
+        <h1>
+            Healthcare that
+            <span>connects everyone.</span>
+        </h1>
+
+        <p>
+            MED04 is a healthcare communication platform
+            designed to connect doctors and patients through
+            digital consultations and accessible communication,
+            including Indian Sign Language support.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('login') }}"
+               class="btn-primary">
+                Get Started →
+            </a>
+
+            <a href="#about" class="btn-outline">
+                Explore MED04
+            </a>
+
+        </div>
+
+        <div class="hero-trust">
+
+            <span>✓ Doctor Portal</span>
+            <span>✓ Patient Portal</span>
+            <span>✓ Accessible Communication</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="medical-card">
+
+            <div class="medical-symbol">✚</div>
+
+            <h3>MED04 Healthcare</h3>
+
             <p>
-                A technology-based communication bridge
-                between patients using Indian Sign Language
-                and healthcare professionals.
+                Bringing healthcare communication closer.
             </p>
-        </section>
 
-        <section class="panel">
-            <h2>Patient Communication</h2>
-            <p>Enter a message to test the communication system.</p>
+            <div class="connection">
 
-            <textarea
-                id="patientMessage"
-                placeholder="Type your message here..."
-            ></textarea>
+                <div class="person">
+                    <div class="person-icon">D</div>
+                    <span>Doctor</span>
+                </div>
 
-            <button id="sendMessage">Send Message</button>
+                <div class="connection-line">↔</div>
 
-            <p id="messageResult" aria-live="polite"></p>
-        </section>
+                <div class="person">
+                    <div class="person-icon">P</div>
+                    <span>Patient</span>
+                </div>
 
-        <section class="panel">
-            <h2>Live Camera Preview</h2>
-            <video id="camera" autoplay playsinline muted></video>
-
-            <div>
-                <button id="startCamera">Start Camera</button>
-                <button id="stopCamera">Stop Camera</button>
             </div>
 
-            <p id="cameraStatus">
-                Camera is currently stopped.
-            </p>
-            <small>
-                Camera preview only. ISL recognition is not
-                implemented in this version.
-            </small>
-        </section>
+            <div class="status">
+                <span class="status-dot"></span>
+                Accessible healthcare communication
+            </div>
 
-        <footer>
-            <p>MED-04 | Research Prototype | Version 0.1.0</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <div class="section-heading">
+
+        <span class="section-tag">ABOUT MED04</span>
+
+        <h2>Technology with a human touch.</h2>
+
+        <p>
+            MED04 aims to make healthcare communication
+            more accessible by providing a digital platform
+            for doctor-patient interaction.
+        </p>
+
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+            <div class="card-icon">🏥</div>
+            <h3>Digital Healthcare</h3>
             <p>
-                Not validated for clinical use.
-                Do not enter real patient information.
+                A centralized platform for healthcare
+                communication and patient interaction.
             </p>
-        </footer>
-    </main>
+        </div>
 
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+        <div class="about-card">
+            <div class="card-icon">🤝</div>
+            <h3>Inclusive Communication</h3>
+            <p>
+                Designed to support communication
+                accessibility, including Indian Sign Language.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="card-icon">💻</div>
+            <h3>Connected Care</h3>
+            <p>
+                Digital consultation facilities for
+                doctors and patients.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="section services" id="services">
+
+    <div class="section-heading">
+
+        <span class="section-tag">OUR SERVICES</span>
+
+        <h2>Healthcare services in one platform.</h2>
+
+        <p>
+            Explore the main services available through MED04.
+        </p>
+
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>Doctor Portal</h3>
+            <p>
+                Access doctor-side tools for patient
+                interaction and consultations.
+            </p>
+            <a href="{{ url_for('login') }}">
+                Doctor Sign In →
+            </a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">👤</div>
+            <h3>Patient Portal</h3>
+            <p>
+                Access your healthcare account and
+                available consultation services.
+            </p>
+            <a href="{{ url_for('login') }}">
+                Patient Sign In →
+            </a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📹</div>
+            <h3>Video Consultation</h3>
+            <p>
+                Video communication between doctors
+                and patients through the platform.
+            </p>
+            <a href="{{ url_for('login') }}">
+                Access Portal →
+            </a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🤟</div>
+            <h3>ISL Communication</h3>
+            <p>
+                Support for Indian Sign Language-based
+                healthcare communication.
+            </p>
+            <a href="#accessibility">
+                Learn More →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACCESSIBILITY -->
+
+<section class="accessibility" id="accessibility">
+
+    <div class="access-content">
+
+        <span class="section-tag">ACCESSIBILITY FIRST</span>
+
+        <h2>Communication should have no barriers.</h2>
+
+        <p>
+            MED04 is designed around the idea that every
+            patient deserves accessible healthcare communication.
+            Its development focuses on integrating Indian Sign
+            Language support into digital healthcare interaction.
+        </p>
+
+        <a href="{{ url_for('login') }}" class="btn-white">
+            Explore the Platform →
+        </a>
+
+    </div>
+
+    <div class="access-icon">
+        🤝
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+    <div class="section-heading">
+
+        <span class="section-tag">CONTACT</span>
+
+        <h2>Connect with MED04.</h2>
+
+        <p>
+            Sign in to access your healthcare portal.
+        </p>
+
+        <a href="{{ url_for('login') }}" class="btn-primary">
+            Sign In to MED04 →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div>
+        <h2>MED04</h2>
+        <p>
+            Two-Way Indian Sign Language Telehealth Bridge
+        </p>
+    </div>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="{{ url_for('login') }}">Sign In</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 MED04. All rights reserved.
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+
 </body>
 </html>

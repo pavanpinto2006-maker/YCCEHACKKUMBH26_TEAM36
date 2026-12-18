@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MED04 | My Medications</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>My Medications</h1>
+            <p>View your doctor-entered prescriptions.</p>
+        </div>
+
+        <a class="primary-btn"
+           href="{{ url_for('patient_dashboard') }}">
+            Dashboard
+        </a>
+    </header>
+
+    <section class="dashboard-section">
+
+        {% if medications %}
+
+            {% for medicine in medications %}
+
+            <div class="content-card" style="margin-bottom:20px;">
+
+                <h2>{{ medicine.medicine_name }}</h2>
+
+                <p><strong>Strength:</strong>
+                    {{ medicine.strength or 'Not specified' }}</p>
+
+                <p><strong>Dosage:</strong>
+                    {{ medicine.dosage }}</p>
+
+                <p><strong>Route:</strong>
+                    {{ medicine.route or 'Not specified' }}</p>
+
+                <p><strong>Frequency:</strong>
+                    {{ medicine.frequency }}</p>
+
+                <p><strong>Duration:</strong>
+                    {{ medicine.duration }}</p>
+
+                <p><strong>Instructions:</strong>
+                    {{ medicine.instructions or 'No additional instructions' }}</p>
+
+                <p><strong>Prescribed by:</strong>
+                    Dr. {{ medicine.doctor_name }}</p>
+
+                <p><strong>Date:</strong>
+                    {{ medicine.created_at }}</p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="content-card">
+                <h2>No medications available</h2>
+                <p>Your prescriptions will appear here when entered by your doctor.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

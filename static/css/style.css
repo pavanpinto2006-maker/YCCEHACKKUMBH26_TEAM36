@@ -85,3 +85,48 @@ footer {
     padding: 25px;
     color: #64748b;
 }
+
+.camera-stage {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+}
+
+.camera-stage video {
+    width: 100%;
+    display: block;
+    min-height: 200px;
+    background: #172554;
+    border-radius: 10px;
+}
+
+#handCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.camera-stage {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    background: #111827;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.camera-stage video {
+    width: 100%;
+    display: block;
+}
+
+#handCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}

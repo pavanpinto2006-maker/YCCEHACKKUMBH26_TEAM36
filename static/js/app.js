@@ -53,44 +53,4 @@ document.getElementById("sendMessage").addEventListener("click", async () => {
 });
 
 
-// Start camera preview
-document.getElementById("startCamera").addEventListener("click", async () => {
-    const camera = document.getElementById("camera");
-    const status = document.getElementById("cameraStatus");
-
-    try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: true,
-            audio: false
-        });
-
-        camera.srcObject = cameraStream;
-        status.textContent = "Camera preview is running.";
-
-    } catch (error) {
-        status.textContent = "Camera access failed: " + error.message;
-    }
-});
-
-
-// Stop camera preview
-document.getElementById("stopCamera").addEventListener("click", () => {
-    if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
-        cameraStream = null;
-    }
-
-    document.getElementById("camera").srcObject = null;
-    document.getElementById("cameraStatus").textContent =
-        "Camera is currently stopped.";
-});
-
-
-// Stop camera when leaving page
-window.addEventListener("pagehide", () => {
-    if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
-    }
-});
-
 checkServer();

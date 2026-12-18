@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MED04 | Add Prescription</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <h1>Add Prescription</h1>
+            <p>Doctor medication management portal</p>
+        </div>
+        <a class="primary-btn"
+           href="{{ url_for('doctor_dashboard') }}">Dashboard</a>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="content-card">
+
+            {% if error %}
+                <p style="color:red;">{{ error }}</p>
+            {% endif %}
+
+            {% if not patients %}
+                <p>No registered patients found.</p>
+            {% else %}
+
+            <form method="POST">
+
+                <label>Select Patient *</label>
+                <select name="patient_id" required>
+                    <option value="">Choose patient</option>
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.name }} ({{ patient.email }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <br><br>
+
+                <label>Medicine Name *</label>
+                <input type="text" name="medicine_name"
+                       placeholder="Medicine name" required>
+
+                <br><br>
+
+                <label>Strength</label>
+                <input type="text" name="strength"
+                       placeholder="e.g. 500 mg">
+
+                <br><br>
+
+                <label>Dosage *</label>
+                <input type="text" name="dosage"
+                       placeholder="e.g. As prescribed" required>
+
+                <br><br>
+
+                <label>Route</label>
+                <select name="route">
+                    <option value="">Select route</option>
+                    <option>Oral</option>
+                    <option>Topical</option>
+                    <option>Inhalation</option>
+                    <option>Other</option>
+                </select>
+
+                <br><br>
+
+                <label>Frequency *</label>
+                <input type="text" name="frequency"
+                       placeholder="As prescribed" required>
+
+                <br><br>
+
+                <label>Duration *</label>
+                <input type="text" name="duration"
+                       placeholder="As prescribed" required>
+
+                <br><br>
+
+                <label>Additional Instructions</label>
+                <textarea name="instructions"
+                          rows="4"
+                          placeholder="Additional instructions"></textarea>
+
+                <br><br>
+
+                <button type="submit" class="primary-btn">
+                    Save Prescription
+                </button>
+
+            </form>
+            {% endif %}
+
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

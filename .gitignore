@@ -2,6 +2,10 @@
 __pycache__/
 *.py[codz]
 *$py.class
+cert.pem
+key.pem
+rootCA.pem
+rootCA-key.pem
 
 # C extensions
 *.so

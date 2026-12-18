@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MED04 | Appointment History</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+    <header class="topbar">
+        <div>
+            <h1>My Appointment History</h1>
+            <p>View your appointment requests and their status.</p>
+        </div>
+        <a class="primary-btn"
+           href="{{ url_for('patient_dashboard') }}">Back to Dashboard</a>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="content-card">
+            {% if appointments %}
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.doctor_name }}</td>
+                            <td>{{ appointment.appointment_date }}</td>
+                            <td>{{ appointment.appointment_time }}</td>
+                            <td>{{ appointment.reason }}</td>
+                            <td>{{ appointment.status }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <h3>No appointments found</h3>
+                <p>You have not booked any appointments yet.</p>
+                <a class="primary-btn"
+                   href="{{ url_for('book_appointment') }}">
+                    Book Appointment
+                </a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

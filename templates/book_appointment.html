@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MED04 | Book Appointment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+        .booking-container {
+            max-width: 750px;
+            margin: 35px auto;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .booking-card label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 600;
+        }
+
+        .booking-card input,
+        .booking-card select,
+        .booking-card textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dce5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .booking-card textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .booking-card button {
+            margin-top: 22px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error-message {
+            color: #b42318;
+            background: #fef3f2;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #123b63;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Book an Appointment</h1>
+            <p>Schedule a consultation with your doctor.</p>
+        </div>
+    </header>
+
+    <div class="booking-container">
+
+        <a class="back-link"
+           href="{{ url_for('patient_dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+        <div class="booking-card">
+
+            <h2>Appointment Details</h2>
+
+            <p>Please complete the form below.</p>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            {% if not doctors %}
+                <p class="error-message">
+                    No doctor accounts are currently available.
+                    Please contact the administrator.
+                </p>
+            {% else %}
+
+            <form method="POST">
+
+                <label for="doctor_id">Select Doctor</label>
+
+                <select id="doctor_id" name="doctor_id" required>
+                    <option value="">Choose a doctor</option>
+
+                    {% for doctor in doctors %}
+                    <option value="{{ doctor.id }}">
+                        Dr. {{ doctor.name }} — {{ doctor.email }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+
+                <label for="appointment_date">Appointment Date</label>
+
+                <input
+                    type="date"
+                    id="appointment_date"
+                    name="appointment_date"
+                    min="{{ today }}"
+                    required
+                >
+
+
+                <label for="appointment_time">Appointment Time</label>
+
+                <input
+                    type="time"
+                    id="appointment_time"
+                    name="appointment_time"
+                    required
+                >
+
+
+                <label for="reason">Reason for Consultation</label>
+
+                <textarea
+                    id="reason"
+                    name="reason"
+                    placeholder="Describe your reason for consultation..."
+                    maxlength="1000"
+                    required
+                ></textarea>
+
+
+                <button type="submit" class="primary-btn">
+                    Submit Appointment Request
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
